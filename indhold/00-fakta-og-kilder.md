@@ -21,10 +21,10 @@ Intet er opdigtet eller antaget. Al brødtekst på siden er hendes egen.
 | Telefon | 27 12 23 07 | Kilde 1 + 2 |
 | Adresse | Vinderslevvej 45, Vinderslev, 8620 Kjellerup | Kilde 1 + 2, og verificeret i DAWA (Danmarks officielle adresseregister), adresse-id 0a3f50c5-363a-32b8-e044-0003ba298018. Koordinater 56,25713 N / 9,43122 Ø. Supplerende bynavn "Vinderslev" er tilføjet ud fra registret – Jeanettes eget materiale skriver kun postnummer og by |
 | Instagram | @boernegaarden.gro | Kilde 1 + 2 |
-| Ledige pladser | 2 stk. til vinter 2026/2027, 1 stk. til forår 2027 | Kilde 2 (Ledige pladser) – erstatter den tidligere, vagere "sidste kvartal 2026" fra kilde 1 |
-| Egenbetaling | 3.213 kr./md. | Kilde 2 (Økonomi) |
-| Kommunetilskud (2026) | 8.027 kr./md. | Kilde 2 (Økonomi) |
-| Samlet pris for pladsen | 11.250 kr./md. | Kilde 2 (Økonomi) – *bemærk: 3.213 + 8.027 = 11.240, altså 10 kr. lavere end det opgivne total. Værd at nævne for Jeanette, men jeg har ikke selv rettet i hendes tal.* |
+| Ledige pladser | 1 stk. til vinter/forår 2027; næste ledige plads 1. oktober 2028 | Jeanettes besked (dec. 2026), erstatter tidligere "2 stk. vinter 2026/2027, 1 stk. forår 2027" |
+| Egenbetaling | 2.960 kr./md. | Jeanettes besked (dec. 2026), erstatter 3.213 kr. fra kilde 2 |
+| Kommunetilskud (2027) | 8.540 kr./md. | Jeanettes besked (dec. 2026), erstatter 8.027 kr. (2026) |
+| Samlet pris for pladsen | 11.500 kr./md. | Jeanettes besked (dec. 2026): 2.960 + 8.540 = 11.500 |
 
 ## Indhold Jeanette selv har skrevet (bruges ordret/næsten ordret)
 

@@ -64,8 +64,8 @@ SIDER = [
 # Nu bygges begge dele herfra, så de aldrig kan sige to forskellige ting.
 # (antal, "ledige pladser"/"ledig plads", hvornår)
 PLADSER = [
-    (2, 'ledige pladser', 'Vinter 2026/2027'),
-    (1, 'ledig plads',    'Forår 2027'),
+    (1, 'ledig plads', 'Vinter/forår 2027'),
+    (None, 'Næste ledige plads', '1. oktober 2028'),
 ]
 # Den korteste, første ledige plads – det, der reelt haster mest, og det
 # eneste, der er plads til i en meta-description på under 160 tegn.
@@ -333,7 +333,7 @@ def strukturerede_data(fil, title, desc):
         "logo": {"@type": "ImageObject",
                  "url": DOMAENE + "/logo-512.png",
                  "width": 512, "height": 512},
-        "priceRange": "3.213 kr./md. i egenbetaling",
+        "priceRange": "2.960 kr./md. i egenbetaling",
         "address": {
             "@type": "PostalAddress",
             "streetAddress": "Vinderslevvej 45",
@@ -365,14 +365,14 @@ def strukturerede_data(fil, title, desc):
             "@type": "Offer",
             "name": "Fast pasningsplads, 0–3 år",
             "priceCurrency": "DKK",
-            "price": "3213",
+            "price": "2960",
             "priceSpecification": {
                 "@type": "UnitPriceSpecification",
-                "price": "3213",
+                "price": "2960",
                 "priceCurrency": "DKK",
                 "unitText": "måned",
                 "description": ("Egenbetaling efter kommunalt tilskud på "
-                                "8.027 kr. fra Silkeborg Kommune."),
+                                "8.540 kr. fra Silkeborg Kommune."),
             },
             "areaServed": {"@type": "Place", "name": "Silkeborg Kommune"},
         },
@@ -1020,11 +1020,15 @@ sted = f'''
 # ==========================================================================
 # Jeanette bad om at få tømt den øverste kasse for alt undtagen teksten
 # "Praktisk info". Manchetten og de fire genvejsikoner er derfor væk.
-pladser_html = '\n        '.join(
-    f'<li><span class="pladser-tal">{antal}</span>'
-    f'<span class="pladser-hvornaar">{enhed}</span>{hvornaar}</li>'
-    for antal, enhed, hvornaar in PLADSER
-)
+def _plads_li(antal, enhed, hvornaar):
+    # Har en plads intet antal (fx "Næste ledige plads"), vises datoen stor i stedet.
+    if antal is None:
+        return (f'<li><span class="pladser-tal pladser-dato">{hvornaar}</span>'
+                f'<span class="pladser-hvornaar">{enhed}</span></li>')
+    return (f'<li><span class="pladser-tal">{antal}</span>'
+            f'<span class="pladser-hvornaar">{enhed}</span>{hvornaar}</li>')
+
+pladser_html = '\n        '.join(_plads_li(*p) for p in PLADSER)
 praktisk = f'''
 <div class="wrap">
   <div class="sidehoved sidehoved-lav">
@@ -1127,9 +1131,9 @@ praktisk = f'''
     <div class="kort">
       <h2>Økonomi</h2>
       <dl>
-        <div class="beloeb"><dt>Egenbetaling pr. måned</dt><dd>3.213 kr.</dd></div>
-        <div class="beloeb"><dt>Kommunens tilskud i 2026</dt><dd>8.027 kr.</dd></div>
-        <div class="beloeb sum"><dt>Samlet betaling for pladsen pr. måned</dt><dd>11.250 kr.</dd></div>
+        <div class="beloeb"><dt>Egenbetaling pr. måned</dt><dd>2.960 kr.</dd></div>
+        <div class="beloeb"><dt>Kommunens tilskud i 2027</dt><dd>8.540 kr.</dd></div>
+        <div class="beloeb sum"><dt>Samlet betaling for pladsen pr. måned</dt><dd>11.500 kr.</dd></div>
       </dl>
       <div class="fakta luft-over">
         <p class="nulmargen">Egenbetalingen er det, I selv betaler. Kommunens tilskud udbetales
@@ -1299,7 +1303,7 @@ skriv('her-hvor-vi-bor.html',
       sted)
 skriv('praktisk.html',
       'Børnegården GRO | Priser og ledige pladser ved Kjellerup',
-      'Egenbetaling 3.213 kr./md., kommunalt tilskud 8.027 kr. Se ledige pladser, pakkeliste og hvad der er inkluderet i Børnegården GRO ved Kjellerup.',
+      'Egenbetaling 2.960 kr./md., kommunalt tilskud 8.540 kr. Se ledige pladser, pakkeliste og hvad der er inkluderet i Børnegården GRO ved Kjellerup.',
       praktisk)
 skriv('om-mig.html',
       'Børnegården GRO | Om Jeanette Riis, næsten 10 års erfaring',
